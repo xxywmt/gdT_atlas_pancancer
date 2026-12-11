@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>gdTAtlas — Pan-Cancer Human γδ T Cell Single-Cell Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Compact Flat Top Application Bar (Broad Single Cell Portal style) -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" fill="none" stroke="#93b7d8" stroke-width="1.6"/>
+          <circle cx="8.5" cy="9.5" r="2.3" fill="#e07a5f"/>
+          <circle cx="15.2" cy="9.2" r="2.2" fill="#6bc5b0"/>
+          <circle cx="12.2" cy="15.3" r="2.4" fill="#93b7d8"/>
+          <circle cx="16.5" cy="14.5" r="1.4" fill="#cbd5e1"/>
+        </svg>
+        gdTAtlas
+      </div>
+      <span class="brand-sep"></span>
+      <span class="study-name">Pan-Cancer Human γδ T Cell Single-Cell Atlas (HSPA1A⁺ Stress Convergence &amp; KLRC2⁺ Vδ1 TRM)</span>
+    </div>
+    <div class="topbar-right">
+      <span class="num">150,187 cells · 156 cohorts · 15 subtypes</span>
+      <button class="topbar-link" id="openSummaryTopBtn">Citation &amp; Data</button>
+    </div>
+  </header>
+
+  <!-- Secondary Study Tab Bar (Broad SCP raised active tab) -->
+  <nav class="tabstrip" role="tablist">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="atlas">Explore</button>
+      <button class="tab-btn" data-tab="genes">Dot Plot &amp; Regulons</button>
+      <button class="tab-btn" data-tab="clinical">Clinical &amp; ICB</button>
+      <button class="tab-btn" data-tab="spatial">Spatial &amp; Trajectory</button>
+      <button class="tab-btn" data-tab="tools">gdTMap (Python / R)</button>
+      <button class="tab-btn" data-tab="summary">Summary</button>
+    </div>
+    <div class="study-badges" id="studyBadges">
+      <span class="meta-tag">150,187 γδ T cells</span>
+      <span class="meta-tag">1,344 genes</span>
+      <span class="meta-tag">169 TFs</span>
+    </div>
+  </nav>
+
+  <main class="workspace">
+    <!-- ================================================================ -->
+    <!-- TAB 1: EXPLORE (Broad Single Cell Portal 3-column workbench)     -->
+    <!-- ================================================================ -->
+    <section id="tab-atlas" class="tab-panel active">
+      <div class="action-bar">
+        <div class="action-left">
+          <div class="search-wrap">
+            <input type="text" id="overlayGeneInput" list="overlayGeneList" placeholder="Search gene on t-SNE (e.g. HSPA1A, KLRC2, TRDV1)" />
+            <datalist id="overlayGeneList"></datalist>
+            <button id="overlayGeneBtn" type="button">Plot gene</button>
+          </div>
+          <div class="subtabs" id="colorModeGroup">
+            <button class="subtab-btn active" data-mode="subtype">Subtypes (15)</button>
+            <button class="subtab-btn" data-mode="tissue">Tissue State</button>
+            <button class="subtab-btn" data-mode="organ">Organ (15)</button>
+            <button class="subtab-btn" data-mode="gene">Gene Expression</button>
+          </div>
+        </div>
+        <div class="action-right">
+          <button class="link-btn" id="resetIsolationBtn" type="button">Reset view</button>
+          <button class="btn" id="exportTsneBtn" type="button">Export PNG</button>
+        </div>
+      </div>
+
+      <div class="explore-grid">
+        <!-- Col 1: Pure-white Scatter Plot Canvas -->
+        <div class="plot-pane">
+          <div class="plot-meta-line">
+            <div>
+              <span class="dataset-tag">discovery_gdt_tsne.2d</span>
+              <span class="cell-count-tag">12,000 stratified / 126,805 discovery cells</span>
+              <span id="activePlotCaption" style="margin-left:8px;"></span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+                <input type="checkbox" id="toggleLabelsChk" checked /> Labels
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:5px;">
+                Pt size
+                <input type="range" id="ptSizeSlider" min="1.2" max="3.4" step="0.2" value="2.0" style="width:68px;" />
+              </label>
+            </div>
+          </div>
+
+          <div class="canvas-stage">
+            <canvas id="tsneCanvas"></canvas>
+            <div class="colorbar-box" id="geneColorbar">
+              <div style="font-weight:600;color:var(--text-strong);" id="cbGeneTitle">HSPA1A (log1p)</div>
+              <div class="cb-bar"></div>
+              <div class="cb-ticks"><span>0.0</span><span id="cbGeneMid">2.0</span><span id="cbGeneMax">4.0</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 2: Interactive Cluster Legend + Exact Cell Counts (Broad SCP LABEL column) -->
+        <aside class="legend-pane">
+          <div class="pane-kicker">
+            <span id="legendHeading">SUBTYPE (S01–S15)</span>
+            <span style="font-weight:400;color:var(--muted);text-transform:none;">Cells</span>
+          </div>
+          <div class="legend-actions">
+            <button class="link-btn" id="legendShowAllBtn" type="button">Show all</button>
+            <span id="legendStatusTxt" style="color:var(--muted);font-size:11px;">Click row to isolate</span>
+          </div>
+          <div class="legend-list" id="manifoldLegend"></div>
+        </aside>
+
+        <!-- Col 3: Right Options & Selected Subtype Inspector (Broad SCP OPTIONS rail) -->
+        <aside class="options-rail">
+          <div class="rail-section">
+            <div class="pane-kicker"><span>OPTIONS</span></div>
+            <label class="field-lbl" for="annotationSelect">Annotation</label>
+            <select id="annotationSelect" class="rail-select">
+              <option value="subtype">15 Subtypes (S01–S15)</option>
+              <option value="tissue">Tissue State (Blood–Metastasis)</option>
+              <option value="organ">Organ / Anatomic Site (15)</option>
+              <option value="gene">Single-Cell Gene Expression (84)</option>
+            </select>
+
+            <label class="field-lbl" for="quickGeneSelect">Quick gene overlay (84 markers)</label>
+            <select id="quickGeneSelect" class="rail-select"></select>
+          </div>
+
+          <div class="rail-section" id="subtypeInspector">
+            <div class="pane-kicker"><span>SELECTED CLUSTER</span></div>
+            <div id="sdTitle" style="font-size:13px;font-weight:700;color:var(--text-strong);"></div>
+            <div id="sdGroup" style="font-size:11.5px;color:var(--muted);margin-top:2px;"></div>
+            <table class="kv-table" id="sdStats"></table>
+
+            <div class="field-lbl" style="margin-top:10px;">Canonical markers (click to plot)</div>
+            <div class="inline-gene-list" id="sdMarkers"></div>
+
+            <div class="field-lbl" style="margin-top:10px;">Top DoRothEA TF regulons</div>
+            <div class="inline-gene-list" id="sdTFs"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 2: DOT PLOT & REGULONS (CZ CELLxGENE left-rail workbench)    -->
+    <!-- ================================================================ -->
+    <section id="tab-genes" class="tab-panel">
+      <div class="cxg-layout">
+        <!-- Left Control Rail (CELLxGENE style) -->
+        <aside class="left-rail">
+          <div class="rail-section">
+            <div class="pane-kicker"><span>GENE EXPRESSION</span></div>
+            <label class="field-lbl" for="geneAddInput">Add gene (1,344 scored)</label>
+            <div style="display:flex;gap:5px;">
+              <input type="text" id="geneAddInput" list="allGenesList" placeholder="e.g. DNAJB1, ITGAE" style="width:100%;" />
+              <datalist id="allGenesList"></datalist>
+              <button class="btn btn-primary" id="geneAddBtn" type="button">Add</button>
+            </div>
+
+            <label class="field-lbl" for="dotScaleSelect">Color scale</label>
+            <select id="dotScaleSelect" class="rail-select">
+              <option value="z">Scaled (Row Z-score, −2.2 to +2.2)</option>
+              <option value="raw">Unscaled (Mean log1p)</option>
+            </select>
+
+            <div class="field-lbl">Curated gene sets</div>
+            <div class="preset-list" id="presetList">
+              <button class="preset-btn active" data-preset="stress" type="button">Stress &amp; Chaperones (12)</button>
+              <button class="preset-btn" data-preset="checkpoints" type="button">Checkpoints &amp; Ligands (13)</button>
+              <button class="preset-btn" data-preset="residency" type="button">Vδ1 TRM &amp; NK Receptors (10)</button>
+              <button class="preset-btn" data-preset="metabolic" type="button">Metabolism &amp; Cytotoxicity (10)</button>
+              <button class="preset-btn" data-preset="tcr" type="button">TCR &amp; Lineage Chains (11)</button>
+            </div>
+          </div>
+
+          <div class="rail-section">
+            <div class="pane-kicker"><span>TISSUE &amp; REGULON QUERY</span></div>
+            <label class="field-lbl" for="tissueGeneInput">Tissue-state gene</label>
+            <input type="text" id="tissueGeneInput" list="allGenesList" value="HSPA1A" style="width:100%;" />
+
+            <label class="field-lbl" for="tfQueryInput">DoRothEA TF regulon (169)</label>
+            <input type="text" id="tfQueryInput" list="allTFList" value="HSF1(+)" style="width:100%;" />
+            <datalist id="allTFList"></datalist>
+
+            <div class="inline-gene-list" style="margin-top:6px;">
+              <span class="gene-tag" data-tf="HSF1(+)">HSF1(+)</span>
+              <span class="gene-tag" data-tf="NR4A2(+)">NR4A2(+)</span>
+              <span class="gene-tag" data-tf="ZNF683(+)">ZNF683(+)</span>
+              <span class="gene-tag" data-tf="RFX5(+)">RFX5(+)</span>
+              <span class="gene-tag" data-tf="IRF9(+)">IRF9(+)</span>
+              <span class="gene-tag" data-tf="E2F2(+)">E2F2(+)</span>
+              <span class="gene-tag" data-tf="ZEB2(+)">ZEB2(+)</span>
+              <span class="gene-tag" data-tf="FOXO1(+)">FOXO1(+)</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Plot Canvas -->
+        <div class="main-col">
+          <div class="pane-block">
+            <div class="block-head">
+              <div>
+                <div class="block-title">Multi-Gene Expression Dot Plot across 15 γδ T Subtypes</div>
+                <div class="block-sub">Computed across 126,805 in vivo discovery cells · Hover any dot for exact mean expression, Z-score, and % positive</div>
+              </div>
+              <div class="cxg-legend" id="cxgLegend"></div>
+            </div>
+            <div class="inline-gene-list" id="activeGeneChips" style="margin-bottom:8px;"></div>
+            <div class="svg-box" id="dotplotSvgWrap"></div>
+          </div>
+
+          <div class="split-2">
+            <div class="pane-block">
+              <div class="block-head">
+                <div>
+                  <div class="block-title">Tissue-State Expression Dynamics (<span id="tissueGeneLbl">HSPA1A</span>)</div>
+                  <div class="block-sub">Mean log1p across Blood, Normal, Adjacent, Tumor, and Metastasis</div>
+                </div>
+              </div>
+              <div class="svg-box" id="tissueGeneSvg"></div>
+            </div>
+
+            <div class="pane-block">
+              <div class="block-head">
+                <div>
+                  <div class="block-title">DoRothEA TF Regulon Activity (<span id="tfGeneLbl">HSF1(+)</span>)</div>
+                  <div class="block-sub">Row-standardized AUCell regulon Z-score across S01–S15</div>
+                </div>
+              </div>
+              <div class="svg-box" id="tfSvg"></div>
+            </div>
+          </div>
+
+          <div class="pane-block">
+            <div class="block-head">
+              <div>
+                <div class="block-title">15-Subtype Composition across Peripheral Blood and 14 Solid Organs</div>
+                <div class="block-sub">Hover any segment for exact subtype fraction (%)</div>
+              </div>
+            </div>
+            <div class="svg-box" id="organStackSvg"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 3: CLINICAL & ICB BIOMARKERS                                 -->
+    <!-- ================================================================ -->
+    <section id="tab-clinical" class="tab-panel">
+      <div class="split-2">
+        <div class="pane-block">
+          <div class="block-head">
+            <div>
+              <div class="block-title" id="survTitle">TCGA Pan-Cancer OS Cox Forest Plot (Bulk HSP–T, 32 Cancers)</div>
+              <div class="block-sub" id="survSub">10/32 adverse (8 FDR &lt; 0.05) · Stratified multivariable pooled n = 6,332: HR = 1.25 (P = 5.5×10⁻⁸)</div>
+            </div>
+            <div class="subtabs" id="survModeGroup">
+              <button class="subtab-btn active" data-smode="tcga">TCGA OS (32)</button>
+              <button class="subtab-btn" data-smode="cptac_tvn">CPTAC TvN (11)</button>
+              <button class="subtab-btn" data-smode="cptac_hm">CPTAC Hypoxia</button>
+              <button class="subtab-btn" data-smode="cptac_surv">CPTAC Survival</button>
+            </div>
+          </div>
+          <div class="svg-box" id="survForestSvg"></div>
+        </div>
+
+        <div class="pane-block">
+          <div class="block-head">
+            <div>
+              <div class="block-title" id="bulkIcbTitle">15 Curated Pure-ICB Bulk Cohorts (N = 728 Unique Patients)</div>
+              <div class="block-sub" id="bulkIcbSub">Braun–Miao deduplicated · Bulk HSP–T Stouffer P = 0.032 (RE g = +0.19, P = 0.079) vs. S03 TRM P = 0.014 (RE g = −0.22, P = 0.059)</div>
+            </div>
+          </div>
+          <div class="svg-box" id="bulkIcbSvg"></div>
+        </div>
+      </div>
+
+      <div class="split-2">
+        <div class="pane-block">
+          <div class="block-head">
+            <div>
+              <div class="block-title">Held-Out Pure-ICB Single-Cell Validation (n = 331 Biopsies, 9 Cohorts)</div>
+              <div class="block-sub">Signed Mann–Whitney Z across all 15 subtypes · Only S01 (FDR = 8.1×10⁻³) &amp; S03 (FDR = 1.3×10⁻⁴) pass FDR &lt; 0.05</div>
+            </div>
+          </div>
+          <div class="svg-box" id="scicbZSvg"></div>
+        </div>
+
+        <div class="pane-block">
+          <div class="block-head">
+            <div>
+              <div class="block-title">Full-TME Benchmark: γδ T vs. Co-Resident αβ T Compartments (n = 331)</div>
+              <div class="block-sub">S03 TRM is orthogonal to αβ TSTR (ρ = −0.24) and independently protective (OR = 0.53, P = 2.8×10⁻⁴; LRT P = 3.9×10⁻³)</div>
+            </div>
+          </div>
+          <div class="svg-box" id="tmeAucSvg"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 4: SPATIAL & TRAJECTORY                                      -->
+    <!-- ================================================================ -->
+    <section id="tab-spatial" class="tab-panel">
+      <div class="split-2">
+        <div class="pane-block">
+          <div class="block-head">
+            <div>
+              <div class="block-title">10x Genomics Atera Cellular Neighborhood (CN) Enrichment (P &lt; 0.05)</div>
+              <div class="block-sub">HSPA1A⁺ vs. HSPA1A⁻ γδ T enrichment across 1.65M intact cells in BRCA, CRC, and CESC</div>
+            </div>
+          </div>
+          <div class="svg-box" id="spatialCnSvg"></div>
+        </div>
+
+        <div class="pane-block">
+          <div class="block-head">
+            <div>
+              <div class="block-title">UMI-Normalized ≤25 μm Physical Interface &amp; 0–200 μm Radial Decay</div>
+              <div class="block-sub">Depth-normalized neighbor enrichment (j ≠ i) across BRCA_FF, CRC_FF, and CESC_FFPE</div>
+            </div>
+            <div class="subtabs" id="spatialModeGroup">
+              <button class="subtab-btn active" data-sp="lr">≤25 μm Interface</button>
+              <button class="subtab-btn" data-sp="rad">0–200 μm Radial</button>
+            </div>
+          </div>
+          <div class="svg-box" id="spatialInterfaceSvg"></div>
+        </div>
+      </div>
+
+      <div class="pane-block">
+        <div class="block-head">
+          <div>
+            <div class="block-title">Strict-MST Trajectory Branch Kinetics: State 6 Prolif/Tex ({1,6}) vs. State 7 Stress ({1,2,4,7})</div>
+            <div class="block-sub">Mean log1p expression (±1.96 SEM ribbons) along divergent DDRTree MST arms (n = 4,500 balanced cells)</div>
+          </div>
+          <div class="inline-gene-list" id="trajGeneChips"></div>
+        </div>
+        <div class="svg-box" id="trajBranchSvg"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 5: gdTMap (PYTHON & PURE-R / SEURAT) + LIVE CALCULATOR       -->
+    <!-- ================================================================ -->
+    <section id="tab-tools" class="tab-panel">
+      <div class="split-2">
+        <div class="pane-block">
+          <div class="block-head">
+            <div>
+              <div class="block-title">Biopsy-Level S01:S03 Clinical Polarity Reference Calculator</div>
+              <div class="block-sub">Evaluate intratumoral γδ T S01% and S03% against the full-reference projected n = 331 pure-ICB cohort</div>
+            </div>
+          </div>
+          <div class="calc-row">
+            <label for="calcS01" style="font-weight:600;color:var(--s01);">S01 STR (%)</label>
+            <input type="range" id="calcS01" min="0" max="100" step="0.5" value="14" />
+            <input type="text" id="calcS01Num" value="14.0" style="width:60px;text-align:center;" />
+          </div>
+          <div class="calc-row">
+            <label for="calcS03" style="font-weight:600;color:var(--s03);">S03 TRM (%)</label>
+            <input type="range" id="calcS03" min="0" max="100" step="0.5" value="6" />
+            <input type="text" id="calcS03Num" value="6.0" style="width:60px;text-align:center;" />
+          </div>
+          <div class="calc-summary" id="calcResult"></div>
+          <div class="svg-box" id="calcDistSvg"></div>
+        </div>
+
+        <div class="pane-block">
+          <div class="block-head">
+            <div>
+              <div class="block-title">gdTMap &amp; gdTMapR Reference-Mapping Suite</div>
+              <div class="block-sub">Frozen pan-cancer reference · Soft-ridge batch alignment · 100.0% Python vs. pure-R label parity</div>
+            </div>
+            <div class="subtabs" id="codeLangGroup">
+              <button class="subtab-btn active" data-lang="py">Python (AnnData)</button>
+              <button class="subtab-btn" data-lang="r">R / Seurat (Pure R)</button>
+              <button class="subtab-btn" data-lang="cli">CLI</button>
+            </div>
+          </div>
+          <div id="codePane"></div>
+
+          <div class="field-lbl" style="margin-top:14px;">Benchmark Summary (144-Study 5-Fold CV &amp; 23,382-Cell Held-Out scICB)</div>
+          <table class="data-table">
+            <thead>
+              <tr><th>Benchmark Metric</th><th>Result</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Stage-1 Contaminant Rejection (147 Round-1 studies)</td><td class="num">AUROC 0.944 · 98.7% precision</td></tr>
+              <tr><td>Stage-2 5-Fold Study-Blocked CV (144 unseen studies)</td><td class="num">81.2% Acc · 0.797 macro-F1 · 86.5% 4-grp (top Q: 98.8%)</td></tr>
+              <tr><td>Stage-2 70:30 Stratified Random Split (5 repeats)</td><td class="num">82.5% Acc · 0.814 macro-F1 · 87.3% 4-grp</td></tr>
+              <tr><td>Python vs. Pure-R (gdTMapR v2) Exact Label Parity (23,382 cells)</td><td class="num">100.0% (23,382/23,382) · biopsy r = 1.0000</td></tr>
+              <tr><td>Full 3-Stage CPU Runtime (23,382 cells)</td><td class="num">3.4 s Python (6,802 cells/s) · 10.6 s R (2,210 cells/s)</td></tr>
+              <tr><td>Held-Out Pure-ICB Clinical Signal (n = 331 biopsies)</td><td class="num">log₂(S01:S03) AUC 0.674 (P = 9.8×10⁻⁸; ridge: 0.628)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 6: SUMMARY & CITATION (Broad SCP / MD Anderson academic info)-->
+    <!-- ================================================================ -->
+    <section id="tab-summary" class="tab-panel">
+      <div class="pane-block">
+        <div class="citation-box">
+          <strong>Study:</strong> <em>A pan-cancer human γδ T cell atlas links stress-state convergence to immunotherapy non-response.</em><br/>
+          <strong>Resource Scope:</strong> 150,187 in vivo human γδ T cells across 156 study-cohorts (149 unique public studies: 126,805 discovery cells across 144 studies + 23,382 held-out scICB cells across 12 cohorts), integrated with 10x Genomics Atera spatial transcriptomics (2,219,515 cells), eight 10x Visium sections (15,612 spots), 12 CPTAC mass-spectrometry proteomics cohorts (1,346 tumors; 837 Tumor–NAT pairs), TCGA pan-cancer survival (32 cancers), and 15 curated pure-ICB bulk cohorts (N = 728 unique patients).
+        </div>
+
+        <div class="split-2" style="grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);border:1px solid var(--border-light);">
+          <div class="pane-block">
+            <div class="block-title" style="margin-bottom:8px;">15 Reproducible Pan-Cancer γδ T Cell Subtypes</div>
+            <div style="overflow-x:auto;">
+              <table class="data-table" id="subtypeSummaryTable" style="font-size:11.6px;"></table>
+            </div>
+          </div>
+
+          <div class="pane-block">
+            <div class="block-title" style="margin-bottom:8px;">Multi-Modal Validation &amp; Software Inventory</div>
+            <table class="data-table">
+              <thead><tr><th>Layer</th><th>Scale</th><th>Key Readout</th></tr></thead>
+              <tbody>
+                <tr><td>Discovery Pan-Cancer Atlas</td><td class="num">126,805 cells · 144 studies</td><td>15 subtypes (each in 102–133 studies)</td></tr>
+                <tr><td>Held-Out scICB Validation</td><td class="num">23,382 cells · 331 biopsies</td><td>S01 NR (FDR 8.1×10⁻³) vs. S03 R (FDR 1.3×10⁻⁴)</td></tr>
+                <tr><td>Pure-ICB Bulk Meta-Analysis</td><td class="num">15 cohorts · N = 728</td><td>Bulk HSP–T P = 0.032 vs. S03 TRM P = 0.014</td></tr>
+                <tr><td>TCGA Pan-Cancer Survival</td><td class="num">32 cancers · n = 6,332</td><td>Stratified multivariable HR = 1.25 (P = 5.5×10⁻⁸)</td></tr>
+                <tr><td>CPTAC Mass-Spec Proteomics</td><td class="num">12 cohorts · 837 pairs</td><td>8/11 TvN up; HBV-HCC RFS HR = 1.50 (P = 6.5×10⁻⁴)</td></tr>
+                <tr><td>10x Atera In Situ Spatial</td><td class="num">2,219,515 cells · 5 tissues</td><td>≤25 μm αβ TSTR co-stress across 3/3 tumors</td></tr>
+                <tr><td>gdTMap / gdTMapR Packages</td><td class="num">Python + Pure-R / Seurat</td><td>100.0% label parity; zero Python deps in R</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div><strong>gdTAtlas</strong> · Companion single-cell resource portal (client-side static HTML5/Canvas/SVG · MIT License)</div>
+    <div class="num">Data bundle: data/portal_data.js (1.90 MB) · Works offline (file://) and via GitHub Pages</div>
+  </footer>
+
+  <div id="tooltip"></div>
+
+  <script src="data/portal_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

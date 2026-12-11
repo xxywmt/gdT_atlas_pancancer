@@ -1,0 +1,734 @@
+:root {
+  --topbar-bg: #25374a;
+  --topbar-border: #1b2938;
+  --tabstrip-bg: #f2f4f7;
+  --rail-bg: #f6f8fa;
+  --surface: #ffffff;
+  --border: #d5dce3;
+  --border-light: #e7ecf1;
+  --text: #1f2937;
+  --text-strong: #111827;
+  --muted: #5b6776;
+  --accent: #2b6cb0;
+  --accent-hover: #1e4e8c;
+  --s01: #c84b31;
+  --s03: #2e7d6b;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--surface);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select {
+  font-family: inherit;
+  font-size: 12.5px;
+  color: var(--text);
+}
+
+.num { font-variant-numeric: tabular-nums; }
+
+/* 1. Compact Flat Application Bar (Broad SCP / CZ CELLxGENE style) */
+.topbar {
+  height: 44px;
+  background: var(--topbar-bg);
+  border-bottom: 1px solid var(--topbar-border);
+  color: #ffffff;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+.brand-sep {
+  width: 1px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.25);
+}
+.study-name {
+  font-size: 13px;
+  font-weight: 400;
+  color: #dbe4ee;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  color: #cbd5e1;
+  white-space: nowrap;
+}
+.topbar-link {
+  background: none;
+  border: none;
+  color: #dbe4ee;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 4px 6px;
+}
+.topbar-link:hover { color: #ffffff; text-decoration: underline; }
+
+/* 2. Study Tab Strip (Broad SCP raised active tab) */
+.tabstrip {
+  background: var(--tabstrip-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 6px 18px 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  overflow-x: auto;
+}
+.tab-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: none;
+  padding: 7px 14px 8px;
+  font-size: 12.8px;
+  font-weight: 500;
+  color: #4b5563;
+  cursor: pointer;
+  white-space: nowrap;
+  border-radius: 3px 3px 0 0;
+}
+.tab-btn:hover {
+  color: var(--text-strong);
+  background: rgba(255, 255, 255, 0.55);
+}
+.tab-btn.active {
+  background: var(--surface);
+  color: var(--text-strong);
+  font-weight: 600;
+  border-color: var(--border);
+  border-top: 2px solid var(--accent);
+  margin-bottom: -1px;
+  padding-top: 6px;
+  padding-bottom: 9px;
+}
+.study-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 6px;
+  white-space: nowrap;
+}
+.meta-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: #334155;
+  background: #e2e8f0;
+  border: 1px solid #cbd5e1;
+  padding: 2px 7px;
+  border-radius: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Main Workspace */
+.workspace {
+  width: 100%;
+  background: var(--surface);
+}
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Sub-toolbar inside Explore */
+.action-bar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-light);
+  padding: 8px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.action-left, .action-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-wrap {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid #bcc6d1;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #ffffff;
+}
+.search-wrap:focus-within {
+  border-color: var(--accent);
+}
+.search-wrap input {
+  border: none;
+  outline: none;
+  padding: 5px 9px;
+  width: 245px;
+  font-size: 12.5px;
+  background: transparent;
+}
+.search-wrap button {
+  border: none;
+  border-left: 1px solid #d5dce3;
+  background: #f3f5f8;
+  padding: 0 10px;
+  cursor: pointer;
+  color: #334155;
+  font-weight: 600;
+  font-size: 12px;
+}
+.search-wrap button:hover { background: #e6ebf0; }
+
+/* Flat Academic Segmented / Sub-tabs */
+.subtabs {
+  display: inline-flex;
+  border: 1px solid #c5cfd9;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #f8fafc;
+}
+.subtab-btn {
+  border: none;
+  border-right: 1px solid #c5cfd9;
+  background: transparent;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #4b5563;
+  cursor: pointer;
+}
+.subtab-btn:last-child { border-right: none; }
+.subtab-btn:hover { background: #eef2f6; color: var(--text-strong); }
+.subtab-btn.active {
+  background: #ffffff;
+  color: var(--accent);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.btn {
+  border: 1px solid #c5cfd9;
+  background: #ffffff;
+  color: #1f2937;
+  border-radius: 3px;
+  padding: 4.5px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.btn:hover { background: #f3f5f8; border-color: #9aa7b5; }
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 2px 4px;
+}
+.link-btn:hover { text-decoration: underline; }
+
+input[type="text"], input[type="number"], select {
+  border: 1px solid #c5cfd9;
+  border-radius: 3px;
+  padding: 4.5px 8px;
+  font-size: 12.5px;
+  background: #ffffff;
+  color: var(--text);
+  outline: none;
+}
+input[type="text"]:focus, select:focus { border-color: var(--accent); }
+
+/* =====================================================================
+   EXPLORE 3-COLUMN WORKBENCH (Exact Broad Single Cell Portal layout)
+   ===================================================================== */
+.explore-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 254px 268px;
+  min-height: calc(100vh - 166px);
+  border-bottom: 1px solid var(--border);
+}
+@media (max-width: 1080px) {
+  .explore-grid { grid-template-columns: 1fr; }
+}
+
+.plot-pane {
+  padding: 12px 16px 14px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.plot-meta-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.dataset-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--text-strong);
+  font-weight: 600;
+}
+.cell-count-tag {
+  font-size: 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 2px;
+  padding: 1px 6px;
+  color: #475569;
+  margin-left: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.canvas-stage {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 540px;
+  background: #ffffff;
+}
+#tsneCanvas {
+  display: block;
+  width: 100%;
+  height: 560px;
+  cursor: crosshair;
+}
+.colorbar-box {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 6px 9px;
+  font-size: 11px;
+  display: none;
+}
+.cb-bar {
+  width: 112px;
+  height: 9px;
+  margin: 4px 0 2px;
+  background: linear-gradient(90deg, #e6ebf0 0%, #f4b898 35%, #d95338 72%, #7f1215 100%);
+  border: 1px solid #cbd5e1;
+}
+.cb-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Middle column: Broad SCP Cluster Legend Table */
+.legend-pane {
+  border-left: 1px solid var(--border-light);
+  background: var(--surface);
+  padding: 12px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  max-height: 625px;
+}
+.pane-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-strong);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.legend-actions {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-light);
+  margin-bottom: 4px;
+}
+.legend-list {
+  overflow-y: auto;
+  flex: 1;
+}
+.leg-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 5px;
+  border-bottom: 1px solid #f1f4f7;
+  cursor: pointer;
+  font-size: 12px;
+}
+.leg-row:hover { background: #f3f6fa; }
+.leg-row.selected { background: #e8f0fa; font-weight: 600; }
+.leg-row.dim { opacity: 0.42; }
+.leg-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.leg-swatch {
+  width: 13px;
+  height: 13px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.leg-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-strong);
+}
+.leg-count {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+/* Right column: Broad SCP Options & Inspector Rail */
+.options-rail {
+  border-left: 1px solid var(--border);
+  background: var(--rail-bg);
+  padding: 12px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.rail-section {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+.rail-section:last-child { border-bottom: none; padding-bottom: 0; }
+.field-lbl {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 4px;
+  margin-top: 8px;
+}
+.field-lbl:first-of-type { margin-top: 2px; }
+.rail-select { width: 100%; }
+
+.kv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin-top: 6px;
+}
+.kv-table td {
+  padding: 3.5px 0;
+  border-bottom: 1px solid #e6ebf0;
+}
+.kv-table td:first-child { color: var(--muted); }
+.kv-table td:last-child {
+  text-align: right;
+  font-weight: 600;
+  color: var(--text-strong);
+  font-variant-numeric: tabular-nums;
+}
+.kv-table td.val-s01 { color: var(--s01); }
+.kv-table td.val-s03 { color: var(--s03); }
+
+.inline-gene-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 5px;
+}
+.gene-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 2px 6px;
+  border: 1px solid #cbd5e1;
+  border-radius: 2px;
+  background: #ffffff;
+  color: #1f2937;
+  cursor: pointer;
+}
+.gene-tag:hover { border-color: var(--accent); color: var(--accent); }
+.gene-tag.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+.gene-tag .x-del { color: #64748b; font-weight: 700; margin-left: 2px; }
+.gene-tag .x-del:hover { color: var(--s01); }
+
+/* =====================================================================
+   2-COLUMN CELLxGENE LAYOUT (Dot Plot & Regulons)
+   ===================================================================== */
+.cxg-layout {
+  display: grid;
+  grid-template-columns: 256px minmax(0, 1fr);
+  min-height: calc(100vh - 122px);
+  border-bottom: 1px solid var(--border);
+}
+@media (max-width: 980px) {
+  .cxg-layout { grid-template-columns: 1fr; }
+}
+.left-rail {
+  background: var(--rail-bg);
+  border-right: 1px solid var(--border);
+  padding: 14px 14px 20px;
+}
+.preset-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 5px;
+}
+.preset-btn {
+  text-align: left;
+  background: #ffffff;
+  border: 1px solid #d5dce3;
+  border-radius: 2px;
+  padding: 5px 8px;
+  font-size: 12px;
+  color: #1f2937;
+  cursor: pointer;
+}
+.preset-btn:hover { background: #eef3f8; border-color: #9aa7b5; }
+.preset-btn.active { border-color: var(--accent); color: var(--accent); font-weight: 600; background: #edf4fc; }
+
+.main-col {
+  background: var(--surface);
+  min-width: 0;
+}
+.pane-block {
+  padding: 14px 20px 18px;
+  border-bottom: 1px solid var(--border-light);
+}
+.pane-block:last-child { border-bottom: none; }
+.block-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.block-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+.block-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+/* CELLxGENE Top-right Dotplot Legend */
+.cxg-legend {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.cxg-scale-bar {
+  width: 96px;
+  height: 8px;
+  border: 1px solid #cbd5e1;
+  margin: 3px 0 2px;
+}
+.cxg-scale-bar.z-scale {
+  background: linear-gradient(90deg, #245c96 0%, #f4f5f7 50%, #b42a24 100%);
+}
+.cxg-scale-bar.raw-scale {
+  background: linear-gradient(90deg, #e6ebf0 0%, #f4b898 35%, #d95338 72%, #7f1215 100%);
+}
+.cxg-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 3px;
+}
+
+/* Split Hairline Grids (Clinical, Spatial, Tools, Summary) */
+.split-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 1px solid var(--border-light);
+}
+.split-2 > .pane-block {
+  border-bottom: none;
+}
+.split-2 > .pane-block:first-child {
+  border-right: 1px solid var(--border-light);
+}
+@media (max-width: 1020px) {
+  .split-2 { grid-template-columns: 1fr; }
+  .split-2 > .pane-block:first-child { border-right: none; border-bottom: 1px solid var(--border-light); }
+}
+
+.svg-box { width: 100%; overflow-x: auto; }
+svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+
+/* Scientific Tables */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.data-table th {
+  text-align: left;
+  background: var(--rail-bg);
+  color: var(--text-strong);
+  font-weight: 600;
+  padding: 6px 9px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.data-table td {
+  padding: 5.5px 9px;
+  border-bottom: 1px solid var(--border-light);
+  font-variant-numeric: tabular-nums;
+}
+.data-table tbody tr:hover td { background: #f8fafc; }
+
+/* Light GitHub / Bioconductor Code Block (ZERO neon dark SaaS box) */
+.code-box {
+  position: relative;
+  background: #f6f8fa;
+  color: #1f2328;
+  border: 1px solid #d0d7de;
+  border-radius: 3px;
+  padding: 12px 14px;
+  font-family: var(--mono);
+  font-size: 11.8px;
+  line-height: 1.55;
+  overflow-x: auto;
+  margin-top: 8px;
+}
+.copy-btn {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  background: #ffffff;
+  color: #24292f;
+  border: 1px solid #d0d7de;
+  border-radius: 3px;
+  padding: 2px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+.copy-btn:hover { background: #f3f4f6; }
+
+/* Calculator */
+.calc-row {
+  display: grid;
+  grid-template-columns: 115px 1fr 64px;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+}
+.calc-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--border);
+  background: var(--rail-bg);
+  margin: 12px 0;
+}
+.calc-cell {
+  padding: 8px 10px;
+  border-right: 1px solid var(--border);
+}
+.calc-cell:last-child { border-right: none; }
+.calc-k { font-size: 10.8px; color: var(--muted); }
+.calc-v { font-size: 16px; font-weight: 700; color: var(--text-strong); margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+/* Summary / Citation Banner (MD Anderson / Broad SCP academic style) */
+.citation-box {
+  background: #f8fafc;
+  border-left: 3px solid var(--accent);
+  border-top: 1px solid var(--border-light);
+  border-right: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+  padding: 10px 14px;
+  font-size: 12.5px;
+  color: #334155;
+  margin-bottom: 14px;
+}
+
+/* Tooltip */
+#tooltip {
+  position: fixed;
+  pointer-events: none;
+  z-index: 999;
+  background: #1f2937;
+  color: #ffffff;
+  padding: 6px 9px;
+  border-radius: 3px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  border: 1px solid #111827;
+  display: none;
+  max-width: 320px;
+}
+
+/* Compact Academic Footer */
+.footer {
+  background: var(--rail-bg);
+  border-top: 1px solid var(--border);
+  padding: 10px 18px;
+  font-size: 11.5px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
