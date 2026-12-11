@@ -21,7 +21,7 @@
         gdTAtlas
       </div>
       <span class="brand-sep"></span>
-      <span class="study-name">Pan-Cancer Human γδ T Cell Single-Cell Atlas (HSPA1A⁺ Stress Convergence &amp; KLRC2⁺ Vδ1 TRM)</span>
+      <span class="study-name">Pan-Cancer Single-Cell Atlas &amp; Reference-Mapping Toolkit of Human γδ T Cells in Solid Tumors</span>
     </div>
     <div class="topbar-right">
       <span class="num">150,187 cells · 149 studies · 15 states</span>
@@ -41,7 +41,7 @@
     </div>
     <div class="study-badges" id="studyBadges">
       <span class="meta-tag">150,187 γδ T cells</span>
-      <span class="meta-tag">1,344 genes</span>
+      <span class="meta-tag">1,319 genes</span>
       <span class="meta-tag">169 TFs</span>
     </div>
   </nav>
@@ -59,9 +59,9 @@
             <button id="overlayGeneBtn" type="button">Plot gene</button>
           </div>
           <div class="subtabs" id="colorModeGroup">
-            <button class="subtab-btn active" data-mode="subtype">Subtypes (15)</button>
+            <button class="subtab-btn active" data-mode="subtype">States (15)</button>
             <button class="subtab-btn" data-mode="tissue">Tissue State</button>
-            <button class="subtab-btn" data-mode="organ">Organ (15)</button>
+            <button class="subtab-btn" data-mode="organ">Blood + 14 Organs</button>
             <button class="subtab-btn" data-mode="gene">Gene Expression</button>
           </div>
         </div>
@@ -120,9 +120,9 @@
             <div class="pane-kicker"><span>OPTIONS</span></div>
             <label class="field-lbl" for="annotationSelect">Annotation</label>
             <select id="annotationSelect" class="rail-select">
-              <option value="subtype">15 Subtypes (S01–S15)</option>
+              <option value="subtype">15 States (S01–S15)</option>
               <option value="tissue">Tissue State (Blood–Metastasis)</option>
-              <option value="organ">Organ / Anatomic Site (15)</option>
+              <option value="organ">Blood + 14 Solid Organs</option>
               <option value="gene">Single-Cell Gene Expression (84)</option>
             </select>
 
@@ -155,7 +155,7 @@
         <aside class="left-rail">
           <div class="rail-section">
             <div class="pane-kicker"><span>GENE EXPRESSION</span></div>
-            <label class="field-lbl" for="geneAddInput">Add gene (1,344 scored)</label>
+            <label class="field-lbl" for="geneAddInput">Add gene (1,319 scored)</label>
             <div style="display:flex;gap:5px;">
               <input type="text" id="geneAddInput" list="allGenesList" placeholder="e.g. DNAJB1, ITGAE" style="width:100%;" />
               <datalist id="allGenesList"></datalist>
@@ -262,9 +262,9 @@
             </div>
             <div class="subtabs" id="survModeGroup">
               <button class="subtab-btn active" data-smode="tcga">TCGA OS (32)</button>
-              <button class="subtab-btn" data-smode="cptac_tvn">CPTAC TvN (11)</button>
-              <button class="subtab-btn" data-smode="cptac_hm">CPTAC Hypoxia</button>
-              <button class="subtab-btn" data-smode="cptac_surv">CPTAC Survival</button>
+              <button class="subtab-btn" data-smode="cptac_tvn">Proteomics TvN (11)</button>
+              <button class="subtab-btn" data-smode="cptac_hm">Proteomics Hypoxia</button>
+              <button class="subtab-btn" data-smode="cptac_surv">HBV-HCC Survival</button>
             </div>
           </div>
           <div class="svg-box" id="survForestSvg"></div>
@@ -296,7 +296,7 @@
           <div class="block-head">
             <div>
               <div class="block-title">Full-TME Benchmark: γδ T vs. Co-Resident αβ T Compartments (n = 331)</div>
-              <div class="block-sub">S03 TRM is orthogonal to αβ TSTR (ρ = −0.24) and independently protective (OR = 0.53, P = 2.8×10⁻⁴; LRT P = 3.9×10⁻³)</div>
+              <div class="block-sub">S03 TRM diverges from αβ TSTR (ρ = −0.24) and retains a protective pooled multivariable odds ratio (OR = 0.53, P = 2.8×10⁻⁴; LRT P = 3.9×10⁻³)</div>
             </div>
           </div>
           <div class="svg-box" id="tmeAucSvg"></div>
@@ -410,8 +410,8 @@
     <section id="tab-summary" class="tab-panel">
       <div class="pane-block">
         <div class="citation-box">
-          <strong>Study:</strong> <em>A pan-cancer human γδ T cell atlas links stress-state convergence to immunotherapy non-response.</em><br/>
-          <strong>Resource Scope:</strong> 150,187 human γδ T cells across 156 study-by-role entries (149 unique public studies: 126,805 discovery cells across 144 studies + 23,382 clinical application cells across 12 cohorts), integrated with 10x Genomics Atera spatial transcriptomics (2,219,515 cells), eight 10x Visium sections (15,612 spots), 12 mass-spectrometry proteomics cohorts (10 NCI CPTAC plus NCC_iCC and HBV-HCC; 1,346 tumors; 837 Tumor–NAT pairs), TCGA pan-cancer survival (32 cancers), and 15 curated bulk ICB cohorts (N = 728 unique patients).
+          <strong>Study:</strong> <em>Pan-cancer single-cell atlas and reference-mapping toolkit of human γδ T cells in solid tumors.</em><br/>
+          <strong>Resource Scope:</strong> 150,187 human γδ T cells across 156 study-by-role entries (149 unique public studies: 126,805 discovery cells across 144 studies + 23,382 clinical application cells across 12 cohorts), integrated with 10x Genomics Atera spatial transcriptomics (2,219,515 cells), eight 10x Visium sections (15,612 spots), 12 mass-spectrometry proteomics cohorts (10 NCI CPTAC plus NCC_iCC [Cho et al. 2023, PDC000356] and HBV-HCC [Gao et al. 2019]; 1,346 tumors; 837 Tumor–NAT pairs), TCGA pan-cancer survival (32 cancers), and 15 curated bulk ICB cohorts (N = 728 unique patients).
         </div>
 
         <div class="split-2" style="grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);border:1px solid var(--border-light);">
@@ -431,7 +431,7 @@
                 <tr><td>Held-Out scICB Validation</td><td class="num">23,382 cells · 331 biopsies</td><td>S01 NR (FDR 8.1×10⁻³) vs. S03 R (FDR 1.3×10⁻⁴)</td></tr>
                 <tr><td>Curated Bulk ICB Meta-Analysis</td><td class="num">15 cohorts · N = 728</td><td>RE g = +0.19 (P = 0.079) vs. −0.22 (P = 0.059)</td></tr>
                 <tr><td>TCGA Pan-Cancer Survival</td><td class="num">32 cancers · n = 6,332</td><td>Stratified multivariable HR = 1.25 (P = 5.5×10⁻⁸)</td></tr>
-                <tr><td>CPTAC Mass-Spec Proteomics</td><td class="num">12 cohorts · 837 pairs</td><td>8/11 TvN up; HBV-HCC RFS HR = 1.50 (P = 6.5×10⁻⁴)</td></tr>
+                <tr><td>MS Proteomics (10 CPTAC + 2 Asian)</td><td class="num">12 cohorts · 837 pairs</td><td>8/11 TvN up; HBV-HCC RFS HR = 1.50 (P = 6.5×10⁻⁴)</td></tr>
                 <tr><td>10x Atera In Situ Spatial</td><td class="num">2,219,515 cells · 5 tissues</td><td>≤25 μm αβ TSTR co-stress across 3/3 tumors</td></tr>
                 <tr><td>gdTMap / gdTMapR Packages</td><td class="num">Python + Pure-R / Seurat</td><td>100.0% label parity; zero Python deps in R</td></tr>
               </tbody>

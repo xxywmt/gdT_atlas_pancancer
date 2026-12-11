@@ -5,7 +5,7 @@
 
 Interactive zero-server web portal accompanying the manuscript:
 
-> **A pan-cancer human γδ T cell atlas links stress-state convergence to immunotherapy non-response**  
+> **Pan-cancer single-cell atlas and reference-mapping toolkit of human γδ T cells in solid tumors**  
 > Xiaojun Zhang<sup>†</sup>, Jiaoyang Yang<sup>†</sup>, Pan Zhou<sup>†</sup>, Yanyan Lin, Shuxuan Wang, Huanliang Chen, Bufu Tang<sup>\*</sup>, Qian-Qian Zhao<sup>\*</sup> & Zhao-Chong Zeng<sup>\*</sup>
 
 ## Interactive Web Portal
@@ -13,7 +13,7 @@ Interactive zero-server web portal accompanying the manuscript:
 - **Live Portal:** https://xxywmt.github.io/gdT_atlas_pancancer/
 - **Offline Use:** Open `web_portal/index.html` directly in any modern browser (no server or installation required).
 
-The portal provides interactive exploration of the 15-subtype pan-cancer human γδ T cell atlas (`150,187` in vivo cells across `149` public studies), curated gene and DoRothEA TF regulon queries, clinical survival and immunotherapy benchmarks, and a live `S01:S03` polarity calculator.
+The portal provides interactive exploration of the 15-state pan-cancer human γδ T-cell atlas (`150,187` cells across `149` public studies), curated gene and DoRothEA TF regulon queries, clinical survival and immunotherapy benchmarks, and a live `S01:S03` polarity calculator.
 
 ## Code & Package Availability
 

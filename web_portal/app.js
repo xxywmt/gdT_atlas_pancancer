@@ -97,7 +97,7 @@
   // =========================================================================
   // TAB 1: EXPLORE (Broad Single Cell Portal 3-column workbench)
   // =========================================================================
-  const TISSUE_COLORS = ["#e0a82e", "#009b85", "#7c64a6", "#c84b31", "#d97706", "#94a3b8"];
+  const TISSUE_COLORS = ["#13725F", "#4F82A1", "#7C64A6", "#C84646", "#D98A2B", "#94a3b8"];
   const TISSUE_NAMES  = ["Blood", "Normal", "Adjacent", "Tumor", "Metastasis", "Other"];
   const ORGAN_COLORS  = [
     "#c84b31", "#2e7d6b", "#2b6cb0", "#d97706", "#7c64a6", "#009b85", "#e07a5f",
@@ -746,8 +746,8 @@
       svg += `</svg>`;
       wrap.innerHTML = svg;
     } else if (survMode === "cptac_tvn") {
-      document.getElementById("survTitle").textContent = "CPTAC Mass-Spec Proteomics: Paired Tumor vs. NAT HSP Protein (n = 837 pairs)";
-      document.getElementById("survSub").textContent = "8/11 solid-tumor cohorts significantly upregulated (0/11 downregulated)";
+      document.getElementById("survTitle").textContent = "Pan-Cancer Mass-Spec Proteomics: Paired Tumor vs. NAT HSP Protein (n = 837 pairs)";
+      document.getElementById("survSub").textContent = "8/11 solid-tumor cohorts significantly upregulated (0/11 downregulated; 9 CPTAC + HBV-HCC + NCC_iCC)";
       const rows = D.cptac_tvn;
       const W = 560, rh = 28, mL = 86, mR = 95, mT = 16, mB = 30;
       const H = mT + rows.length * rh + mB;
@@ -763,14 +763,14 @@
         svg += `<text x="${mL - 8}" y="${cy + 3.5}" text-anchor="end" font-size="11" font-weight="600" fill="#1f2937">${r.cancer} (${r.n_pairs})</text>`;
         svg += `<line x1="${sx(r.lo)}" y1="${cy}" x2="${sx(r.hi)}" y2="${cy}" stroke="${col}" stroke-width="1.8"/>`;
         svg += `<circle class="dp-dot" cx="${sx(r.dz)}" cy="${cy}" r="5" fill="${col}" stroke="#fff" stroke-width="1"
-          data-tip="<strong>CPTAC ${r.cancer}</strong> (${r.n_pairs} Tumor–NAT pairs)<br/>Paired Cohen's d<sub>z</sub> = ${r.dz >= 0 ? '+' : ''}${r.dz.toFixed(2)} (${r.lo.toFixed(2)} to ${r.hi.toFixed(2)})<br/>P = ${fmtP(r.p)}"/>`;
+          data-tip="<strong>${r.cancer}</strong> (${r.n_pairs} Tumor–NAT pairs)<br/>Paired Cohen's d<sub>z</sub> = ${r.dz >= 0 ? '+' : ''}${r.dz.toFixed(2)} (${r.lo.toFixed(2)} to ${r.hi.toFixed(2)})<br/>P = ${fmtP(r.p)}"/>`;
         svg += `<text x="${W - mR + 8}" y="${cy + 3.5}" font-size="10.2" font-weight="${sig ? 700 : 400}" fill="${col}">${r.dz >= 0 ? '+' : ''}${r.dz.toFixed(2)}</text>`;
       });
       svg += `<text x="${(mL + W - mR) / 2}" y="${H - 8}" text-anchor="middle" font-size="10.5" fill="#5b6776">Paired Cohen's d_z (Tumor vs. NAT HSP Protein)</text></svg>`;
       wrap.innerHTML = svg;
     } else if (survMode === "cptac_hm") {
-      document.getElementById("survTitle").textContent = "CPTAC Protein-Level Hypoxia & Glycolysis Coupling (11 Cohorts)";
-      document.getElementById("survSub").textContent = "Orthogonal T-cell-residualized HSP protein vs. Hypoxia (11/11 positive, 9 P<0.05) & Glycolysis (10/11 positive, 9 P<0.05)";
+      document.getElementById("survTitle").textContent = "Pan-Cancer MS Protein Hypoxia & Glycolysis Coupling (11 Cohorts)";
+      document.getElementById("survSub").textContent = "T-cell-residualized HSP protein vs. Hypoxia (11/11 positive, 9 P<0.05) & Glycolysis (10/11 positive, 9 P<0.05)";
       const rows = D.cptac_hm;
       const W = 560, rh = 28, mL = 86, mR = 30, mT = 26, mB = 28;
       const H = mT + rows.length * rh + mB;
@@ -785,14 +785,14 @@
         svg += `<text x="${mL - 8}" y="${cy + 3.5}" text-anchor="end" font-size="11" font-weight="600" fill="#1f2937">${r.cancer}</text>`;
         svg += `<line x1="${sx(r.hyp_rho)}" y1="${cy}" x2="${sx(r.gly_rho)}" y2="${cy}" stroke="#cbd5e1" stroke-width="1.5"/>`;
         svg += `<circle class="dp-dot" cx="${sx(r.hyp_rho)}" cy="${cy}" r="${r.hyp_p < 0.05 ? 5.2 : 3.6}" fill="#c84b31" stroke="${r.hyp_p < 0.05 ? '#111827' : 'none'}"
-          data-tip="<strong>CPTAC ${r.cancer}</strong> (n=${r.n})<br/>Hypoxia ρ = +${r.hyp_rho.toFixed(2)} (P = ${fmtP(r.hyp_p)})"/>`;
+          data-tip="<strong>${r.cancer}</strong> (n=${r.n})<br/>Hypoxia ρ = +${r.hyp_rho.toFixed(2)} (P = ${fmtP(r.hyp_p)})"/>`;
         svg += `<circle class="dp-dot" cx="${sx(r.gly_rho)}" cy="${cy}" r="${r.gly_p < 0.05 ? 5.2 : 3.6}" fill="#2b6cb0" stroke="${r.gly_p < 0.05 ? '#111827' : 'none'}"
-          data-tip="<strong>CPTAC ${r.cancer}</strong> (n=${r.n})<br/>Glycolysis ρ = ${r.gly_rho >= 0 ? '+' : ''}${r.gly_rho.toFixed(2)} (P = ${fmtP(r.gly_p)})"/>`;
+          data-tip="<strong>${r.cancer}</strong> (n=${r.n})<br/>Glycolysis ρ = ${r.gly_rho >= 0 ? '+' : ''}${r.gly_rho.toFixed(2)} (P = ${fmtP(r.gly_p)})"/>`;
       });
-      svg += `<text x="${(mL + W - mR) / 2}" y="${H - 6}" text-anchor="middle" font-size="10.5" fill="#5b6776">Spearman ρ with Orthogonal resid(HSP ~ T) Protein</text></svg>`;
+      svg += `<text x="${(mL + W - mR) / 2}" y="${H - 6}" text-anchor="middle" font-size="10.5" fill="#5b6776">Spearman ρ with T-Cell-Residualized HSP Protein</text></svg>`;
       wrap.innerHTML = svg;
     } else {
-      document.getElementById("survTitle").textContent = "CPTAC HBV-HCC Mass-Spec Protein Survival (n = 159, Q4 vs. Q1)";
+      document.getElementById("survTitle").textContent = "HBV-HCC Mass-Spec Protein Survival (Gao et al. 2019, n = 159, Q4 vs. Q1)";
       document.getElementById("survSub").textContent = "Protein HSP–T RFS: Q4 vs. Q1 log-rank P = 0.022, cont. HR = 1.50 (P = 6.5×10⁻⁴) · OS: Q4 vs. Q1 P = 0.020, HR = 1.34 (P = 0.027)";
       const km = D.cptac_km.rfs;
       const W = 560, H = 290, mL = 48, mR = 20, mT = 20, mB = 38;
@@ -926,7 +926,7 @@
     const rows = D.spatial.cn;
     const W = 560, rh = 30, mL = 190, mR = 54, mT = 12, mB = 30;
     const H = mT + rows.length * rh + mB;
-    const sx = (v) => mL + ((v + 3.25) / 6.1) * (W - mL - mR);
+    const sx = (v) => mL + ((v + 2.0) / 7.2) * (W - mL - mR);
     const x0 = sx(0);
     let svg = `<svg width="100%" viewBox="0 0 ${W} ${H}">`;
     svg += `<line x1="${x0}" y1="${mT}" x2="${x0}" y2="${H - mB}" stroke="#334155"/>`;
@@ -1054,22 +1054,34 @@
   // =========================================================================
   // TAB 5: LIVE S01:S03 CALCULATOR + BIOCONDUCTOR-STYLE PYTHON/R CODE PANES
   // =========================================================================
-  function renderCalculator() {
-    const s01 = Math.max(0, Math.min(100, parseFloat(document.getElementById("calcS01").value) || 0));
-    const s03 = Math.max(0, Math.min(100, parseFloat(document.getElementById("calcS03").value) || 0));
+  function renderCalculator(changedId) {
+    let s01 = Math.max(0, Math.min(100, parseFloat(document.getElementById("calcS01").value) || 0));
+    let s03 = Math.max(0, Math.min(100, parseFloat(document.getElementById("calcS03").value) || 0));
+    // Enforce compositional constraint S01% + S03% <= 100%
+    if (s01 + s03 > 100) {
+      if (changedId === "calcS01") {
+        s03 = Math.max(0, 100 - s01);
+        document.getElementById("calcS03").value = s03;
+      } else {
+        s01 = Math.max(0, 100 - s03);
+        document.getElementById("calcS01").value = s01;
+      }
+    }
     document.getElementById("calcS01Num").value = s01.toFixed(1);
     document.getElementById("calcS03Num").value = s03.toFixed(1);
 
     const ratio = Math.log2((s01 + 1) / (s03 + 1));
     const hasBothZero = (s01 === 0 && s03 === 0);
+    const isExactTie = (!hasBothZero && Math.abs(s01 - s03) < 1e-6);
     const shareStr = hasBothZero ? "Undefined (0/0)" : `${(100 * s01 / (s01 + s03)).toFixed(1)}%`;
     const R = D.scicb_calc.R, NR = D.scicb_calc.NR;
     const pctR  = Math.round(100 * R.filter((v) => v <= ratio).length / R.length);
     const pctNR = Math.round(100 * NR.filter((v) => v <= ratio).length / NR.length);
     const interp = hasBothZero ? `<span style="color:#4b5563;">Neither S01 nor S03 detected</span>`
-                 : (ratio >= 0.0 ? `<span style="color:var(--s01);font-weight:600;">Stress-skewed (&ge; NR med 0.00)</span>`
+                 : (isExactTie ? `<span style="color:#4b5563;font-weight:600;">Balanced (Tie: S01 = S03)</span>`
+                 : (ratio > 0.0 ? `<span style="color:var(--s01);font-weight:600;">Stress-skewed (&gt; NR med 0.00)</span>`
                  : (ratio <= -2.53 ? `<span style="color:var(--s03);font-weight:600;">TRM-skewed (&le; R med &minus;2.53)</span>`
-                 : `<span style="color:#4b5563;font-weight:600;">Intermediate (R &minus;2.53 to NR 0.00)</span>`));
+                 : `<span style="color:#4b5563;font-weight:600;">Intermediate (R &minus;2.53 to NR 0.00)</span>`)));
 
     document.getElementById("calcResult").innerHTML = `
       <div class="calc-cell"><div class="calc-k">log₂((S01%+1)/(S03%+1))</div><div class="calc-v">${ratio >= 0 ? "+" : ""}${ratio.toFixed(2)}</div></div>
@@ -1097,9 +1109,9 @@
     svg += `<text x="${(mL + W - mR) / 2}" y="${H - 2}" text-anchor="middle" font-size="10.2" fill="#5b6776">log₂((S01%+1)/(S03%+1)) Empirical CDF (AUC = 0.666, P = 4.0×10⁻⁷)</text></svg>`;
     document.getElementById("calcDistSvg").innerHTML = svg;
   }
-  ["calcS01", "calcS03"].forEach((id) => document.getElementById(id).addEventListener("input", renderCalculator));
-  document.getElementById("calcS01Num").addEventListener("change", (e) => { document.getElementById("calcS01").value = e.target.value; renderCalculator(); });
-  document.getElementById("calcS03Num").addEventListener("change", (e) => { document.getElementById("calcS03").value = e.target.value; renderCalculator(); });
+  ["calcS01", "calcS03"].forEach((id) => document.getElementById(id).addEventListener("input", () => renderCalculator(id)));
+  document.getElementById("calcS01Num").addEventListener("change", (e) => { document.getElementById("calcS01").value = e.target.value; renderCalculator("calcS01"); });
+  document.getElementById("calcS03Num").addEventListener("change", (e) => { document.getElementById("calcS03").value = e.target.value; renderCalculator("calcS03"); });
 
   const CODE_SNIPPETS = {
     py: `# Install gdTMap v2 (Python, bundled 0.77-MB frozen pan-cancer reference)
