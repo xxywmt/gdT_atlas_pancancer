@@ -190,11 +190,11 @@
     ctx.fillStyle = "#4b5563";
     ctx.font = "11px -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("t-SNE 1", (mL + W - mR) / 2, H - 10);
+    ctx.fillText("UMAP 1", (mL + W - mR) / 2, H - 10);
     ctx.save();
     ctx.translate(14, (mT + H - mB) / 2);
     ctx.rotate(-Math.PI / 2);
-    ctx.fillText("t-SNE 2", 0, 0);
+    ctx.fillText("UMAP 2", 0, 0);
     ctx.restore();
     ctx.textAlign = "left";
 
@@ -407,7 +407,7 @@
     `;
     document.getElementById("sdMarkers").innerHTML = st.markers.map((g) => {
       const hasOv = !!D.overlays[g];
-      return `<span class="gene-tag" data-mkg="${g}" title="${hasOv ? 'Plot on t-SNE' : 'Inspect in Dot Plot'}">${g}</span>`;
+      return `<span class="gene-tag" data-mkg="${g}" title="${hasOv ? 'Plot on UMAP' : 'Inspect in Dot Plot'}">${g}</span>`;
     }).join("");
     document.getElementById("sdMarkers").querySelectorAll(".gene-tag").forEach((c) => {
       c.addEventListener("click", () => {
@@ -505,7 +505,7 @@
   document.getElementById("ptSizeSlider").addEventListener("input", (e) => { ptSize = parseFloat(e.target.value); renderTSNE(); });
   document.getElementById("exportTsneBtn").addEventListener("click", () => {
     const a = document.createElement("a");
-    a.download = `gdTAtlas_${colorMode === "gene" ? overlayGene : colorMode}_tsne.png`;
+    a.download = `gdTAtlas_${colorMode === "gene" ? overlayGene : colorMode}_umap.png`;
     a.href = canvas.toDataURL("image/png");
     a.click();
   });
