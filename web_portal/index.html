@@ -24,7 +24,7 @@
       <span class="study-name">Pan-Cancer Human γδ T Cell Single-Cell Atlas (HSPA1A⁺ Stress Convergence &amp; KLRC2⁺ Vδ1 TRM)</span>
     </div>
     <div class="topbar-right">
-      <span class="num">150,187 cells · 156 cohorts · 15 subtypes</span>
+      <span class="num">150,187 cells · 149 studies · 15 states</span>
       <button class="topbar-link" id="openSummaryTopBtn">Citation &amp; Data</button>
     </div>
   </header>
@@ -206,7 +206,7 @@
             <div class="block-head">
               <div>
                 <div class="block-title">Multi-Gene Expression Dot Plot across 15 γδ T Subtypes</div>
-                <div class="block-sub">Computed across 126,805 in vivo discovery cells · Hover any dot for exact mean expression, Z-score, and % positive</div>
+                <div class="block-sub">Computed across 126,805 discovery cells · Hover any dot for exact mean expression, Z-score, and % positive</div>
               </div>
               <div class="cxg-legend" id="cxgLegend"></div>
             </div>
@@ -273,8 +273,8 @@
         <div class="pane-block">
           <div class="block-head">
             <div>
-              <div class="block-title" id="bulkIcbTitle">15 Curated Pure-ICB Bulk Cohorts (N = 728 Unique Patients)</div>
-              <div class="block-sub" id="bulkIcbSub">Braun–Miao deduplicated · Bulk HSP–T Stouffer P = 0.032 (RE g = +0.19, P = 0.079) vs. S03 TRM P = 0.014 (RE g = −0.22, P = 0.059)</div>
+              <div class="block-title" id="bulkIcbTitle">15 Curated Bulk ICB Cohorts (N = 728 Unique Patients)</div>
+              <div class="block-sub" id="bulkIcbSub">Braun–Miao deduplicated · Random-effects Hedges' g: Bulk HSP–T +0.19 (P = 0.079) vs. S03 TRM −0.22 (P = 0.059)</div>
             </div>
           </div>
           <div class="svg-box" id="bulkIcbSvg"></div>
@@ -285,7 +285,7 @@
         <div class="pane-block">
           <div class="block-head">
             <div>
-              <div class="block-title">Held-Out Pure-ICB Single-Cell Validation (n = 331 Biopsies, 9 Cohorts)</div>
+              <div class="block-title">Clinical ICB-Cohort Single-Cell Evaluation (n = 331 Biopsies, 9 Cohorts)</div>
               <div class="block-sub">Signed Mann–Whitney Z across all 15 subtypes · Only S01 (FDR = 8.1×10⁻³) &amp; S03 (FDR = 1.3×10⁻⁴) pass FDR &lt; 0.05</div>
             </div>
           </div>
@@ -355,7 +355,7 @@
           <div class="block-head">
             <div>
               <div class="block-title">Biopsy-Level S01:S03 Clinical Polarity Reference Calculator</div>
-              <div class="block-sub">Evaluate intratumoral γδ T S01% and S03% against the full-reference projected n = 331 pure-ICB cohort</div>
+              <div class="block-sub">Evaluate intratumoral γδ T S01% and S03% against the atlas-projected n = 331 ICB-containing biopsy cohort</div>
             </div>
           </div>
           <div class="calc-row">
@@ -397,7 +397,7 @@
               <tr><td>Stage-2 70:30 Stratified Random Split (5 repeats)</td><td class="num">82.5% Acc · 0.814 macro-F1 · 87.3% 4-grp</td></tr>
               <tr><td>Python vs. Pure-R (gdTMapR v2) Exact Label Parity (23,382 cells)</td><td class="num">100.0% (23,382/23,382) · biopsy r = 1.0000</td></tr>
               <tr><td>Full 3-Stage CPU Runtime (23,382 cells)</td><td class="num">3.4 s Python (6,802 cells/s) · 10.6 s R (2,210 cells/s)</td></tr>
-              <tr><td>Held-Out Pure-ICB Clinical Signal (n = 331 biopsies)</td><td class="num">log₂(S01:S03) AUC 0.674 (P = 9.8×10⁻⁸; ridge: 0.628)</td></tr>
+              <tr><td>Clinical ICB-Cohort Signal (n = 331 biopsies)</td><td class="num">log₂(S01:S03) AUC 0.666 (15-NN; MLP 0.674 / ridge 0.628)</td></tr>
             </tbody>
           </table>
         </div>
@@ -411,7 +411,7 @@
       <div class="pane-block">
         <div class="citation-box">
           <strong>Study:</strong> <em>A pan-cancer human γδ T cell atlas links stress-state convergence to immunotherapy non-response.</em><br/>
-          <strong>Resource Scope:</strong> 150,187 in vivo human γδ T cells across 156 study-cohorts (149 unique public studies: 126,805 discovery cells across 144 studies + 23,382 held-out scICB cells across 12 cohorts), integrated with 10x Genomics Atera spatial transcriptomics (2,219,515 cells), eight 10x Visium sections (15,612 spots), 12 CPTAC mass-spectrometry proteomics cohorts (1,346 tumors; 837 Tumor–NAT pairs), TCGA pan-cancer survival (32 cancers), and 15 curated pure-ICB bulk cohorts (N = 728 unique patients).
+          <strong>Resource Scope:</strong> 150,187 human γδ T cells across 156 study-by-role entries (149 unique public studies: 126,805 discovery cells across 144 studies + 23,382 clinical application cells across 12 cohorts), integrated with 10x Genomics Atera spatial transcriptomics (2,219,515 cells), eight 10x Visium sections (15,612 spots), 12 mass-spectrometry proteomics cohorts (10 NCI CPTAC plus NCC_iCC and HBV-HCC; 1,346 tumors; 837 Tumor–NAT pairs), TCGA pan-cancer survival (32 cancers), and 15 curated bulk ICB cohorts (N = 728 unique patients).
         </div>
 
         <div class="split-2" style="grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);border:1px solid var(--border-light);">
@@ -429,7 +429,7 @@
               <tbody>
                 <tr><td>Discovery Pan-Cancer Atlas</td><td class="num">126,805 cells · 144 studies</td><td>15 subtypes (each in 102–133 studies)</td></tr>
                 <tr><td>Held-Out scICB Validation</td><td class="num">23,382 cells · 331 biopsies</td><td>S01 NR (FDR 8.1×10⁻³) vs. S03 R (FDR 1.3×10⁻⁴)</td></tr>
-                <tr><td>Pure-ICB Bulk Meta-Analysis</td><td class="num">15 cohorts · N = 728</td><td>Bulk HSP–T P = 0.032 vs. S03 TRM P = 0.014</td></tr>
+                <tr><td>Curated Bulk ICB Meta-Analysis</td><td class="num">15 cohorts · N = 728</td><td>RE g = +0.19 (P = 0.079) vs. −0.22 (P = 0.059)</td></tr>
                 <tr><td>TCGA Pan-Cancer Survival</td><td class="num">32 cancers · n = 6,332</td><td>Stratified multivariable HR = 1.25 (P = 5.5×10⁻⁸)</td></tr>
                 <tr><td>CPTAC Mass-Spec Proteomics</td><td class="num">12 cohorts · 837 pairs</td><td>8/11 TvN up; HBV-HCC RFS HR = 1.50 (P = 6.5×10⁻⁴)</td></tr>
                 <tr><td>10x Atera In Situ Spatial</td><td class="num">2,219,515 cells · 5 tissues</td><td>≤25 μm αβ TSTR co-stress across 3/3 tumors</td></tr>

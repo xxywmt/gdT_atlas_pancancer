@@ -403,7 +403,7 @@
       <tr><td>Discovery cells</td><td>${st.n_cells.toLocaleString()} (${st.pct}%)</td></tr>
       <tr><td>Tumor / Blood Ro/e</td><td>${st.roe_tumor} / ${st.roe_blood}</td></tr>
       <tr><td>scICB NR / R Ro/e</td><td class="${icbCls}">${st.icb_roe_nr} / ${st.icb_roe_r}</td></tr>
-      <tr><td>Pure-ICB Z (FDR)</td><td class="${icbCls}">${st.icb_z >= 0 ? "+" : ""}${st.icb_z.toFixed(2)} (${fmtP(st.icb_fdr)})</td></tr>
+      <tr><td>scICB Z (FDR)</td><td class="${icbCls}">${st.icb_z >= 0 ? "+" : ""}${st.icb_z.toFixed(2)} (${fmtP(st.icb_fdr)})</td></tr>
     `;
     document.getElementById("sdMarkers").innerHTML = st.markers.map((g) => {
       const hasOv = !!D.overlays[g];
@@ -436,7 +436,7 @@
 
   function renderSubtypeTable() {
     const tbl = document.getElementById("subtypeSummaryTable");
-    tbl.innerHTML = `<thead><tr><th>Subtype</th><th>Cells</th><th>Share</th><th>Studies</th><th>Tumor Ro/e</th><th>Blood Ro/e</th><th>Pure-ICB Z</th><th>FDR</th></tr></thead><tbody>` +
+    tbl.innerHTML = `<thead><tr><th>State</th><th>Cells</th><th>Share</th><th>Studies</th><th>Tumor Ro/e</th><th>Blood Ro/e</th><th>scICB Z</th><th>FDR</th></tr></thead><tbody>` +
       D.subtypes.map((st) => `<tr data-sid="${st.id}" style="cursor:pointer;">
         <td style="white-space:nowrap;"><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${st.color};margin-right:6px;vertical-align:middle;"></span><strong>${st.id}</strong> ${st.short}</td>
         <td>${st.n_cells.toLocaleString()}</td>
@@ -889,7 +889,7 @@
         svg += `<text x="${st.icb_z > 0 ? sx(st.icb_z) + 5 : sx(st.icb_z) - 5}" y="${y + 13.5}" text-anchor="${st.icb_z > 0 ? 'start' : 'end'}" font-size="10" font-weight="700" fill="${col}">FDR&lt;0.01</text>`;
       }
     });
-    svg += `<text x="${(mL + W - mR) / 2}" y="${H - 8}" text-anchor="middle" font-size="10.5" fill="#5b6776">Signed Mann–Whitney Z (n = 331 pure-ICB biopsies; ← R | NR →)</text></svg>`;
+    svg += `<text x="${(mL + W - mR) / 2}" y="${H - 8}" text-anchor="middle" font-size="10.5" fill="#5b6776">Signed Mann–Whitney Z (n = 331 ICB-containing biopsies; ← R | NR →)</text></svg>`;
     wrap.innerHTML = svg;
     bindTips(wrap);
   }
@@ -912,7 +912,7 @@
       svg += `<text x="${sx(r.auc) + 6}" y="${y + 20}" font-size="11" font-weight="700" fill="${cols[i]}">${r.auc.toFixed(3)}</text>`;
     });
     [0.5, 0.6, 0.7].forEach((v) => svg += `<text x="${sx(v)}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#5b6776">${v.toFixed(1)}</text>`);
-    svg += `<text x="${(mL + W - mR) / 2}" y="${H - 2}" text-anchor="middle" font-size="10.2" fill="#5b6776">Head-to-Head ROC AUC (NR vs. R, n = 331 pure-ICB)</text></svg>`;
+    svg += `<text x="${(mL + W - mR) / 2}" y="${H - 2}" text-anchor="middle" font-size="10.2" fill="#5b6776">Head-to-Head ROC AUC (NR vs. R, n = 331 biopsies)</text></svg>`;
     wrap.innerHTML = svg;
     bindTips(wrap);
   }
