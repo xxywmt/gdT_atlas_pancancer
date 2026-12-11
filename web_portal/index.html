@@ -258,7 +258,7 @@
           <div class="block-head">
             <div>
               <div class="block-title" id="survTitle">TCGA Pan-Cancer OS Cox Forest Plot (Bulk HSP–T, 32 Cancers)</div>
-              <div class="block-sub" id="survSub">10/32 adverse (8 FDR &lt; 0.05) · Stratified multivariable pooled n = 6,332: HR = 1.25 (P = 5.5×10⁻⁸)</div>
+              <div class="block-sub" id="survSub">10/32 adverse (8 FDR &lt; 0.05) · Stratified multivariable pooled n = 6,188 (18 staged cancers): HR = 1.26 (P = 5.2×10⁻⁸)</div>
             </div>
             <div class="subtabs" id="survModeGroup">
               <button class="subtab-btn active" data-smode="tcga">TCGA OS (32)</button>
@@ -397,7 +397,7 @@
               <tr><td>Stage-2 70:30 Stratified Random Split (5 repeats)</td><td class="num">82.5% Acc · 0.814 macro-F1 · 87.3% 4-grp</td></tr>
               <tr><td>Python vs. Pure-R (gdTMapR v2) Exact Label Parity (23,382 cells)</td><td class="num">100.0% (23,382/23,382) · biopsy r = 1.0000</td></tr>
               <tr><td>Full 3-Stage CPU Runtime (23,382 cells)</td><td class="num">3.4 s Python (6,802 cells/s) · 10.6 s R (2,210 cells/s)</td></tr>
-              <tr><td>Clinical ICB-Cohort Signal (n = 331 biopsies)</td><td class="num">log₂(S01:S03) AUC 0.666 (15-NN; MLP 0.674 / ridge 0.628)</td></tr>
+              <tr><td>Clinical ICB-Cohort Signal (n = 331 biopsies)</td><td class="num">log₂(S01:S03) AUC 0.674 (gdTMap; Atlas 15-NN 0.666 / ridge 0.628)</td></tr>
             </tbody>
           </table>
         </div>
@@ -430,7 +430,7 @@
                 <tr><td>Discovery Pan-Cancer Atlas</td><td class="num">126,805 cells · 144 studies</td><td>15 subtypes (each in 102–133 studies)</td></tr>
                 <tr><td>Held-Out scICB Validation</td><td class="num">23,382 cells · 331 biopsies</td><td>S01 NR (FDR 8.1×10⁻³) vs. S03 R (FDR 1.3×10⁻⁴)</td></tr>
                 <tr><td>Curated Bulk ICB Meta-Analysis</td><td class="num">15 cohorts · N = 728</td><td>RE g = +0.19 (P = 0.079) vs. −0.22 (P = 0.059)</td></tr>
-                <tr><td>TCGA Pan-Cancer Survival</td><td class="num">32 cancers · n = 6,332</td><td>Stratified multivariable HR = 1.25 (P = 5.5×10⁻⁸)</td></tr>
+                <tr><td>TCGA Pan-Cancer Survival</td><td class="num">32 cancers · n = 6,188</td><td>Stratified multivariable HR = 1.26 (P = 5.2×10⁻⁸)</td></tr>
                 <tr><td>MS Proteomics (10 CPTAC + 2 Asian)</td><td class="num">12 cohorts · 837 pairs</td><td>8/11 TvN up; HBV-HCC RFS HR = 1.50 (P = 6.5×10⁻⁴)</td></tr>
                 <tr><td>10x Atera In Situ Spatial</td><td class="num">2,219,515 cells · 5 tissues</td><td>≤25 μm αβ TSTR co-stress across 3/3 tumors</td></tr>
                 <tr><td>gdTMap / gdTMapR Packages</td><td class="num">Python + Pure-R / Seurat</td><td>100.0% label parity; zero Python deps in R</td></tr>

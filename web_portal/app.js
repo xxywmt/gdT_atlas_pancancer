@@ -724,7 +724,7 @@
     const wrap = document.getElementById("survForestSvg");
     if (survMode === "tcga") {
       document.getElementById("survTitle").textContent = "TCGA Pan-Cancer OS Cox Forest Plot (Bulk HSP–T, 32 Cancers)";
-      document.getElementById("survSub").textContent = "10/32 adverse (8 FDR < 0.05) · Stratified multivariable pooled n = 6,332: HR = 1.25 (P = 5.5×10⁻⁸)";
+      document.getElementById("survSub").textContent = "10/32 adverse (8 FDR < 0.05) · Stratified multivariable pooled n = 6,188 (18 staged cancers): HR = 1.26 (P = 5.2×10⁻⁸)";
       const rows = D.tcga_cox;
       const W = 580, rh = 14.5, mL = 56, mR = 110, mT = 14, mB = 26;
       const H = mT + rows.length * rh + mB;
@@ -1106,7 +1106,7 @@
     svg += `<text x="${mL + 8}" y="${mT + 14}" font-size="10.4" font-weight="600" fill="#2e7d6b">— Responders (n=205, med −2.53)</text>`;
     svg += `<text x="${mL + 8}" y="${mT + 28}" font-size="10.4" font-weight="600" fill="#c84b31">— Non-responders (n=126, med 0.00)</text>`;
     [-6, -3, 0, 3, 6].forEach((v) => svg += `<text x="${sx(v)}" y="${H - 15}" text-anchor="middle" font-size="10" fill="#475569">${v}</text>`);
-    svg += `<text x="${(mL + W - mR) / 2}" y="${H - 2}" text-anchor="middle" font-size="10.2" fill="#5b6776">log₂((S01%+1)/(S03%+1)) Empirical CDF (AUC = 0.666, P = 4.0×10⁻⁷)</text></svg>`;
+    svg += `<text x="${(mL + W - mR) / 2}" y="${H - 2}" text-anchor="middle" font-size="10.2" fill="#5b6776">log₂((S01%+1)/(S03%+1)) Empirical CDF (gdTMap AUC = 0.674, P = 9.8×10⁻⁸)</text></svg>`;
     document.getElementById("calcDistSvg").innerHTML = svg;
   }
   ["calcS01", "calcS03"].forEach((id) => document.getElementById(id).addEventListener("input", () => renderCalculator(id)));
