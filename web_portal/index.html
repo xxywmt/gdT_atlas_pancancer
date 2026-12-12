@@ -229,7 +229,7 @@
               <div class="block-head">
                 <div>
                   <div class="block-title">DoRothEA TF Regulon Activity (<span id="tfGeneLbl">HSF1(+)</span>)</div>
-                  <div class="block-sub">Row-standardized AUCell regulon Z-score across S01–S15</div>
+                  <div class="block-sub">Row-standardized AUCell-style regulon Z-score across S01–S15</div>
                 </div>
               </div>
               <div class="svg-box" id="tfSvg"></div>
@@ -286,7 +286,7 @@
           <div class="block-head">
             <div>
               <div class="block-title">Clinical ICB-Cohort Single-Cell Evaluation (n = 331 Biopsies, 9 Cohorts)</div>
-              <div class="block-sub">Signed Mann–Whitney Z across all 15 subtypes · Only S01 (FDR = 8.1×10⁻³) &amp; S03 (FDR = 1.3×10⁻⁴) pass FDR &lt; 0.05</div>
+              <div class="block-sub">Signed Mann–Whitney Z across all 15 subtypes · Only S01 (FDR = 2.3×10⁻³) &amp; S03 (FDR = 5.8×10⁻⁵) pass FDR &lt; 0.05</div>
             </div>
           </div>
           <div class="svg-box" id="scicbZSvg"></div>
@@ -296,7 +296,7 @@
           <div class="block-head">
             <div>
               <div class="block-title">Full-TME Benchmark: γδ T vs. Co-Resident αβ T Compartments (n = 331)</div>
-              <div class="block-sub">S03 TRM diverges from αβ TSTR (ρ = −0.24) and retains a protective pooled multivariable odds ratio (OR = 0.53, P = 2.8×10⁻⁴; LRT P = 3.9×10⁻³)</div>
+              <div class="block-sub">S03 TRM diverges from αβ TSTR (ρ = −0.22) and retains a protective pooled multivariable odds ratio (OR = 0.54, P = 2.0×10⁻⁴; LRT P = 1.6×10⁻³)</div>
             </div>
           </div>
           <div class="svg-box" id="tmeAucSvg"></div>
@@ -411,7 +411,7 @@
       <div class="pane-block">
         <div class="citation-box">
           <strong>Study:</strong> <em>Pan-cancer single-cell atlas and reference-mapping toolkit of human γδ T cells in solid tumors.</em><br/>
-          <strong>Resource Scope:</strong> 150,187 human γδ T cells across 156 study-by-role entries (149 unique public studies: 126,805 discovery cells across 144 studies + 23,382 clinical application cells across 12 cohorts), integrated with 10x Genomics Atera spatial transcriptomics (2,219,515 cells), eight 10x Visium sections (15,612 spots), 12 mass-spectrometry proteomics cohorts (10 NCI CPTAC plus NCC_iCC [Cho et al. 2023, PDC000356] and HBV-HCC [Gao et al. 2019]; 1,346 tumors; 837 Tumor–NAT pairs), TCGA pan-cancer survival (32 cancers), and 15 curated bulk ICB cohorts (N = 728 unique patients).
+          <strong>Resource Scope:</strong> 150,187 human γδ T cells across 156 study-by-role entries (149 unique public studies: 126,805 discovery cells across 144 studies + 23,382 clinical application cells across 12 cohorts), integrated with 10x Genomics Atera spatial transcriptomics (2,049,458 cells across four intact tissues), 36 screened 10x Visium sections (78,697 spots; 21 QC-validated primary sections, 47,736 spots across five solid cancers), 12 mass-spectrometry proteomics cohorts (10 NCI CPTAC plus NCC_iCC [Cho et al. 2023, PDC000356] and HBV-HCC [Gao et al. 2019]; 1,346 tumors; 837 Tumor–NAT pairs), TCGA pan-cancer survival (32 cancers), and 15 curated bulk ICB cohorts (N = 728 unique patients).
         </div>
 
         <div class="split-2" style="grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);border:1px solid var(--border-light);">
@@ -428,11 +428,12 @@
               <thead><tr><th>Layer</th><th>Scale</th><th>Key Readout</th></tr></thead>
               <tbody>
                 <tr><td>Discovery Pan-Cancer Atlas</td><td class="num">126,805 cells · 144 studies</td><td>15 subtypes (each in 102–133 studies)</td></tr>
-                <tr><td>Held-Out scICB Validation</td><td class="num">23,382 cells · 331 biopsies</td><td>S01 NR (FDR 8.1×10⁻³) vs. S03 R (FDR 1.3×10⁻⁴)</td></tr>
+                <tr><td>Held-Out scICB Validation</td><td class="num">23,382 cells · 331 biopsies</td><td>S01 NR (FDR 2.3×10⁻³) vs. S03 R (FDR 5.8×10⁻⁵)</td></tr>
                 <tr><td>Curated Bulk ICB Meta-Analysis</td><td class="num">15 cohorts · N = 728</td><td>RE g = +0.19 (P = 0.079) vs. −0.22 (P = 0.059)</td></tr>
                 <tr><td>TCGA Pan-Cancer Survival</td><td class="num">32 cancers · n = 6,188</td><td>Stratified multivariable HR = 1.26 (P = 5.2×10⁻⁸)</td></tr>
                 <tr><td>MS Proteomics (10 CPTAC + 2 Asian)</td><td class="num">12 cohorts · 837 pairs</td><td>8/11 TvN up; HBV-HCC RFS HR = 1.50 (P = 6.5×10⁻⁴)</td></tr>
-                <tr><td>10x Atera In Situ Spatial</td><td class="num">2,219,515 cells · 5 tissues</td><td>≤25 μm αβ TSTR co-stress across 3/3 tumors</td></tr>
+                <tr><td>10x Visium Spatial</td><td class="num">21 QC primary · 47,736 spots</td><td>S01 malignant core in 19/21 slides (P = 2.5×10⁻³)</td></tr>
+                <tr><td>10x Atera In Situ Spatial</td><td class="num">2,049,458 cells · 4 tissues</td><td>Hypoxic, hypovascular S01 nests (5-NN &amp; 25–50 μm ring)</td></tr>
                 <tr><td>gdTMap / gdTMapR Packages</td><td class="num">Python + Pure-R / Seurat</td><td>100.0% label parity; zero Python deps in R</td></tr>
               </tbody>
             </table>
@@ -444,7 +445,7 @@
 
   <footer class="footer">
     <div><strong>gdTAtlas</strong> · Companion single-cell resource portal (client-side static HTML5/Canvas/SVG · MIT License)</div>
-    <div class="num">Data bundle: data/portal_data.js (1.90 MB) · Works offline (file://) and via GitHub Pages</div>
+    <div class="num">Data bundle: data/portal_data.js (1.87 MB) · Works offline (file://) and via GitHub Pages</div>
   </footer>
 
   <div id="tooltip"></div>

@@ -678,9 +678,9 @@
       const bx = z >= 0 ? x0 : sx(z), bw = Math.abs(sx(z) - x0);
       svg += `<text x="${mL - 6}" y="${y + rh * 0.72}" text-anchor="end" font-size="10.2" fill="#1f2937">${st.id} ${st.short.split(" ")[0]}</text>`;
       svg += `<rect class="dp-dot" x="${bx}" y="${y + 2}" width="${Math.max(1.5, bw)}" height="${rh - 4}" fill="${z >= 0 ? st.color : '#94a3b8'}"
-        data-tip="<strong>${tf}</strong> in <strong>${st.id}</strong><br/>AUCell Z: ${z >= 0 ? '+' : ''}${z.toFixed(2)} · RSS: ${rss.toFixed(3)}"/>`;
+        data-tip="<strong>${tf}</strong> in <strong>${st.id}</strong><br/>AUCell-style Z: ${z >= 0 ? '+' : ''}${z.toFixed(2)} · RSS: ${rss.toFixed(3)}"/>`;
     });
-    svg += `<text x="${(mL + W - mR) / 2}" y="${H - 6}" text-anchor="middle" font-size="10.2" fill="#5b6776">Row-Z DoRothEA / AUCell Regulon Activity</text></svg>`;
+    svg += `<text x="${(mL + W - mR) / 2}" y="${H - 6}" text-anchor="middle" font-size="10.2" fill="#5b6776">Row-Z DoRothEA / AUCell-style Regulon Activity</text></svg>`;
     wrap.innerHTML = svg;
     bindTips(wrap);
   }
